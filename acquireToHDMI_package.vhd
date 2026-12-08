@@ -77,6 +77,7 @@ end component;
 component acquireToHDMI_datapath is
     PORT ( clk : in  STD_LOGIC;
            resetn : in  STD_LOGIC;
+		   triggerVolt16bitSigned : in SIGNED(15 downto 0) := (others => '0');
 		   cw : in STD_LOGIC_VECTOR(CW_WIDTH -1 downto 0);
 		   sw : out STD_LOGIC_VECTOR(DATAPATH_SW_WIDTH - 1 downto 0);
 		   an7606data: in STD_LOGIC_VECTOR(15 downto 0);
