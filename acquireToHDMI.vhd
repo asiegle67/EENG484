@@ -7,6 +7,7 @@ use work.acquireToHDMI_package.all;
 entity acquireToHDMI is
     PORT ( clk : in  STD_LOGIC;
            resetn : in  STD_LOGIC;
+		   triggerVolt16bitSigned : in SIGNED(15 downto 0) := (others => '0');
 		   btn: in	STD_LOGIC_VECTOR(2 downto 0);
 		   triggerCh1, triggerCh2: out STD_LOGIC;		   
 		   conversionPlusReadoutTime: out STD_LOGIC;
@@ -55,14 +56,14 @@ begin
       end if;
     end if;
   end process;
-  -- Rising-edge/release detection, as in your Lab 3. PL KEY4 = bit 0 here.
+  -- Rising-edge/release detection. PL KEY4 = bit 0 here.
   buttonActivity <= btnSync and not btnPrevious when buttonReady(2)='1' else "000";
   sw(BUSY_SW_BIT_INDEX)<=busySync;
   sw(SINGLE_FORCED_TRIGGER_SW_BIT_INDEX)<=buttonActivity(0);
   sw(FORCED_MODE_SW_BIT_INDEX)<=forcedMode;
   datapath_inst: acquireToHDMI_datapath port map(clk=>clk,resetn=>resetn,cw=>cw,
     sw=>sw(DATAPATH_SW_WIDTH-1 downto 0),an7606data=>an7606data,
-    triggerVolt16bitSigned=>to_signed(0,16),triggerTimePixel=>L_EDGE,
+    triggerVolt16bitSigned => triggerVolt16bitSigned,triggerTimePixel=>L_EDGE,
     ch1Data16bitSLV=>open,ch2Data16bitSLV=>open,tmdsDataP=>tmdsDataP,tmdsDataN=>tmdsDataN,
     tmdsClkP=>tmdsClkP,tmdsClkN=>tmdsClkN,hdmiOen=>hdmiOen);
   control_inst: acquireToHDMI_fsm port map(clk=>clk,resetn=>resetn,sw=>sw,cw=>cw);
