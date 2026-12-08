@@ -1,5 +1,4 @@
--- Lab 4 integration: based on Nathan/Aaron Lab 2/3 and Chris Coulston Lab 4 starter.
--- Completion and verification assisted by ChatGPT; review and document assistance as required.
+
 library ieee;
 use ieee.std_logic_1164.all;
 use work.acquireToHDMI_package.all;
